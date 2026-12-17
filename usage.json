@@ -1,0 +1,25 @@
+{
+  "record_type": "prototype_local_benchmark",
+  "date": "2026-12-17",
+  "benchmark": {
+    "mode": "offline_deterministic_repair",
+    "iterations": 50,
+    "median_duration_ms": 0.44737749999512744,
+    "external_model_api_calls": 0,
+    "external_model_api_cost_usd": 0.0,
+    "band_network_calls": 0,
+    "includes_setup_or_development": false
+  },
+  "test_suite": {"passed": 10, "total": 10, "recorded_runtime_seconds": 0.031},
+  "prototype_authoring": {"elapsed_time": null, "model_spend_usd": null, "reason": "Not tracked"},
+  "official_live_run": {
+    "status": "NOT_RUN",
+    "stage_verified": null,
+    "room_export": null,
+    "elapsed_seconds": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "model_spend_usd": null
+  },
+  "note": "The benchmark and cost only cover the deterministic local prototype, not an official autonomous BAND run. Replace or supplement this record with actual official run data."
+}

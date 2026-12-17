@@ -1,0 +1,126 @@
+OFFLINE SIMULATION — NO BAND NETWORK, NO MODEL
+{"from": "PatchPlanner", "to": "PatchBuilder", "stage": "PLAN", "revision": 0}
+{"from": "PatchBuilder", "to": "PatchReviewer", "stage": "IMPLEMENTED", "revision": 0}
+{"from": "PatchReviewer", "to": "PatchBuilder", "stage": "REWORK", "revision": 1, "review": "REJECTED", "errors": ["D1: incorrect source/target version", "Predicted versions differ from approved targets"]}
+{"from": "PatchBuilder", "to": "PatchReviewer", "stage": "IMPLEMENTED", "revision": 1}
+{"from": "PatchReviewer", "to": "PatchPlanner", "stage": "REVIEWED", "revision": 1, "review": "APPROVED_SIMULATION"}
+{"from": "PatchPlanner", "to": "DemoUser", "stage": "FINAL", "revision": 1, "review": "APPROVED_SIMULATION"}
+{
+  "stage": "FINAL",
+  "job": "e46815caffd2",
+  "revision": 1,
+  "status": "APPROVED_SIMULATION",
+  "scheduled": [
+    {
+      "deployment": "D1",
+      "service": "payments-api",
+      "package": "relay-http",
+      "advisory": "DEMO-001",
+      "current": "1.0.0",
+      "target": "1.0.1",
+      "severity": "critical",
+      "internet_facing": true,
+      "minutes": 25,
+      "slot": "S1",
+      "offset_minutes": 0
+    },
+    {
+      "deployment": "D2",
+      "service": "customer-portal",
+      "package": "relay-http",
+      "advisory": "DEMO-001",
+      "current": "1.0.0",
+      "target": "1.0.1",
+      "severity": "critical",
+      "internet_facing": true,
+      "minutes": 25,
+      "slot": "S1",
+      "offset_minutes": 25
+    },
+    {
+      "deployment": "D3",
+      "service": "analytics-worker",
+      "package": "relay-parser",
+      "advisory": "DEMO-002",
+      "current": "2.2.0",
+      "target": "2.2.1",
+      "severity": "high",
+      "internet_facing": false,
+      "minutes": 20,
+      "slot": "S2",
+      "offset_minutes": 0
+    }
+  ],
+  "deferred": [
+    {
+      "deployment": "D4",
+      "reason": "No maintenance slot with sufficient capacity."
+    }
+  ],
+  "review": {
+    "status": "APPROVED_SIMULATION",
+    "errors": [],
+    "observation": "Deterministic audit completed; real deployment and smoke tests still require human approval."
+  },
+  "planner_final_errors": [],
+  "implementation": {
+    "mode": "SIMULATION_ONLY",
+    "runbook": [
+      {
+        "deployment": "D1",
+        "slot": "S1",
+        "offset_minutes": 0,
+        "minutes": 25,
+        "from": "1.0.0",
+        "to": "1.0.1",
+        "operations": [
+          "backup",
+          "upgrade",
+          "smoke_test",
+          "rollback_if_failed"
+        ],
+        "smoke_test": "Verify service health and package version.",
+        "rollback_version": "1.0.0"
+      },
+      {
+        "deployment": "D2",
+        "slot": "S1",
+        "offset_minutes": 25,
+        "minutes": 25,
+        "from": "1.0.0",
+        "to": "1.0.1",
+        "operations": [
+          "backup",
+          "upgrade",
+          "smoke_test",
+          "rollback_if_failed"
+        ],
+        "smoke_test": "Verify service health and package version.",
+        "rollback_version": "1.0.0"
+      },
+      {
+        "deployment": "D3",
+        "slot": "S2",
+        "offset_minutes": 0,
+        "minutes": 20,
+        "from": "2.2.0",
+        "to": "2.2.1",
+        "operations": [
+          "backup",
+          "upgrade",
+          "smoke_test",
+          "rollback_if_failed"
+        ],
+        "smoke_test": "Verify service health and package version.",
+        "rollback_version": "2.2.0"
+      }
+    ],
+    "predicted_versions": {
+      "D1": "1.0.1",
+      "D2": "1.0.1",
+      "D3": "2.2.1",
+      "D4": "3.1.0",
+      "D5": "3.1.1"
+    }
+  }
+}

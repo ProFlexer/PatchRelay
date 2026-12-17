@@ -1,0 +1,15 @@
+test_correction_loop (test_patchrelay.PatchRelayTests.test_correction_loop) ... ok
+test_exact_matching (test_patchrelay.PatchRelayTests.test_exact_matching) ... ok
+test_happy_path (test_patchrelay.PatchRelayTests.test_happy_path) ... ok
+test_missing_rollback_rejected (test_patchrelay.PatchRelayTests.test_missing_rollback_rejected) ... ok
+test_overlap_rejected (test_patchrelay.PatchRelayTests.test_overlap_rejected) ... ok
+test_slot_capacity_and_deferral (test_patchrelay.PatchRelayTests.test_slot_capacity_and_deferral) ... ok
+test_stale_version_rejected (test_patchrelay.PatchRelayTests.test_stale_version_rejected) ... ok
+test_unauthorized_state_rejected (test_patchrelay.PatchRelayTests.test_unauthorized_state_rejected) ... ok
+test_wrong_role_ignores_start (test_patchrelay.PatchRelayTests.test_wrong_role_ignores_start) ... ok
+test_graph_handoffs_with_real_formatter (test_sdk_graph.SDKGraphTest.test_graph_handoffs_with_real_formatter) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.031s
+
+OK

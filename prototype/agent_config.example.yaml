@@ -1,0 +1,9 @@
+planner:
+  agent_id: "PASTE_PLANNER_ID"
+  api_key: "PASTE_PLANNER_KEY"
+builder:
+  agent_id: "PASTE_BUILDER_ID"
+  api_key: "PASTE_BUILDER_KEY"
+reviewer:
+  agent_id: "PASTE_REVIEWER_ID"
+  api_key: "PASTE_REVIEWER_KEY"

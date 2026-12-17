@@ -1,0 +1,18 @@
+{
+  "deployments": [
+    {"id":"D1","service":"payments-api","package":"relay-http","version":"1.0.0","internet_facing":true},
+    {"id":"D2","service":"customer-portal","package":"relay-http","version":"1.0.0","internet_facing":true},
+    {"id":"D3","service":"analytics-worker","package":"relay-parser","version":"2.2.0","internet_facing":false},
+    {"id":"D4","service":"internal-dashboard","package":"relay-ui","version":"3.1.0","internet_facing":false},
+    {"id":"D5","service":"status-page","package":"relay-ui","version":"3.1.1","internet_facing":true}
+  ],
+  "advisories": [
+    {"id":"DEMO-001","package":"relay-http","affected_version":"1.0.0","fixed_version":"1.0.1","severity":"critical","minutes":25},
+    {"id":"DEMO-002","package":"relay-parser","affected_version":"2.2.0","fixed_version":"2.2.1","severity":"high","minutes":20},
+    {"id":"DEMO-003","package":"relay-ui","affected_version":"3.1.0","fixed_version":"3.1.1","severity":"medium","minutes":15}
+  ],
+  "slots": [
+    {"id":"S1","start":"09:00","minutes":50},
+    {"id":"S2","start":"15:00","minutes":20}
+  ]
+}
